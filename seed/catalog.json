@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "ten": "Máy tính để bàn",
+    "prefix": "MT",
+    "moTa": "PC, Desktop"
+  },
+  {
+    "id": 2,
+    "ten": "Màn hình máy tính",
+    "prefix": "MT",
+    "moTa": "Monitor"
+  },
+  {
+    "id": 3,
+    "ten": "Máy tính xách tay",
+    "prefix": "LT",
+    "moTa": "Laptop, Notebook"
+  },
+  {
+    "id": 4,
+    "ten": "Máy in",
+    "prefix": "MI",
+    "moTa": "Printer"
+  },
+  {
+    "id": 5,
+    "ten": "Máy chủ",
+    "prefix": "SV",
+    "moTa": "Server"
+  },
+  {
+    "id": 6,
+    "ten": "Lưu điện (UPS)",
+    "prefix": "US",
+    "moTa": "UPS, Bộ lưu điện"
+  },
+  {
+    "id": 7,
+    "ten": "Máy quét mã vạch",
+    "prefix": "BC",
+    "moTa": "Barcode Scanner"
+  },
+  {
+    "id": 8,
+    "ten": "Máy tính bảng",
+    "prefix": "IP",
+    "moTa": "Tablet, iPad"
+  },
+  {
+    "id": 9,
+    "ten": "Máy Photocopy",
+    "prefix": "PH",
+    "moTa": "Photocopy, Máy sao chụp"
+  },
+  {
+    "id": 10,
+    "ten": "Máy Scan",
+    "prefix": "SC",
+    "moTa": "Scanner, Máy quét"
+  }
+]

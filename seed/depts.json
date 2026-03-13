@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "ten": "Ban Giám đốc",
+    "loai": "Ban lãnh đạo",
+    "truongKhoa": "BS. Trần Anh Khoa",
+    "dienThoai": "0901 234 567",
+    "email": "giamdoc@benhvien.vn",
+    "ghiChu": "Ban lãnh đạo bệnh viện"
+  },
+  {
+    "id": 2,
+    "ten": "IT",
+    "loai": "Phòng chức năng",
+    "truongKhoa": "KS. Nguyễn Quốc Vinh",
+    "dienThoai": "0902 345 678",
+    "email": "it@benhvien.vn",
+    "ghiChu": "Phòng Công nghệ thông tin"
+  },
+  {
+    "id": 3,
+    "ten": "Khoa CLS",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Nguyễn Thị Mai",
+    "dienThoai": "0903 456 789",
+    "email": "cls@benhvien.vn",
+    "ghiChu": "Khoa Cận lâm sàng"
+  },
+  {
+    "id": 4,
+    "ten": "Khoa Cấp cứu",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Lê Văn Cường",
+    "dienThoai": "0904 567 890",
+    "email": "capcuu@benhvien.vn",
+    "ghiChu": "Khoa Cấp cứu & Hồi sức"
+  },
+  {
+    "id": 5,
+    "ten": "Khoa Dược",
+    "loai": "Khoa dược",
+    "truongKhoa": "DS. Nguyễn Thị Oanh",
+    "dienThoai": "0905 678 901",
+    "email": "duoc@benhvien.vn",
+    "ghiChu": "Khoa Dược & Vật tư y tế"
+  },
+  {
+    "id": 6,
+    "ten": "Khoa Khám",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Trần Thị Mỹ Lan",
+    "dienThoai": "0906 789 012",
+    "email": "khambenh@benhvien.vn",
+    "ghiChu": "Khoa Khám bệnh ngoại trú"
+  },
+  {
+    "id": 7,
+    "ten": "Ngoại",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Nguyễn Văn Toản",
+    "dienThoai": "0907 890 123",
+    "email": "ngoai@benhvien.vn",
+    "ghiChu": "Khoa Ngoại tổng hợp"
+  },
+  {
+    "id": 8,
+    "ten": "Nhi",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Trần Thị Trẻ",
+    "dienThoai": "0908 901 234",
+    "email": "nhi@benhvien.vn",
+    "ghiChu": "Khoa Nhi tổng hợp"
+  },
+  {
+    "id": 9,
+    "ten": "Nội",
+    "loai": "Khoa lâm sàng",
+    "truongKhoa": "BS. Lê Văn Nội",
+    "dienThoai": "0909 012 345",
+    "email": "noi@benhvien.vn",
+    "ghiChu": "Khoa Nội tổng hợp"
+  },
+  {
+    "id": 10,
+    "ten": "Phòng Kế toán",
+    "loai": "Phòng chức năng",
+    "truongKhoa": "KTV. Trần Tố Nga",
+    "dienThoai": "0900 123 456",
+    "email": "ketoan@benhvien.vn",
+    "ghiChu": "Phòng Tài chính - Kế toán"
+  },
+  {
+    "id": 11,
+    "ten": "Phòng TC-KH",
+    "loai": "Phòng chức năng",
+    "truongKhoa": "CN. Trần Thị Ánh",
+    "dienThoai": "0901 111 222",
+    "email": "tckh@benhvien.vn",
+    "ghiChu": "Phòng Tổ chức - Kế hoạch"
+  },
+  {
+    "id": 12,
+    "ten": "Phòng Điều dưỡng",
+    "loai": "Phòng chức năng",
+    "truongKhoa": "ĐD. Nguyễn Thị Nhân",
+    "dienThoai": "0902 222 333",
+    "email": "dieuduong@benhvien.vn",
+    "ghiChu": "Phòng Điều dưỡng bệnh viện"
+  },
+  {
+    "id": 13,
+    "ten": "Xét nghiệm",
+    "loai": "Khoa cận lâm sàng",
+    "truongKhoa": "BS. Nguyễn Thị Kết",
+    "dienThoai": "0903 333 444",
+    "email": "xetnghiem@benhvien.vn",
+    "ghiChu": "Khoa Xét nghiệm & Giải phẫu"
+  }
+]

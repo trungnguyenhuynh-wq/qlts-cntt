@@ -1,0 +1,41 @@
+[
+  {
+    "id": "SC-001",
+    "tieuDe": "Máy in MI014 không kéo giấy",
+    "thietBiId": 152,
+    "phongBan": "Phòng Kế toán",
+    "nguoiGui": "Nguyễn Thị Oanh",
+    "ngayGui": "2026-03-01",
+    "moTa": "Máy in Canon LBP3300 (Oanh) không kéo giấy vào được, kẹt giấy thường xuyên.",
+    "uuTien": "Cao",
+    "trangThai": "Hoàn thành",
+    "ghiChuIT": "Đã vệ sinh trục kéo giấy, thay pickup roller",
+    "ngayXuLy": "2026-03-02"
+  },
+  {
+    "id": "SC-002",
+    "tieuDe": "Máy tính MT049 chạy chậm",
+    "thietBiId": 165,
+    "phongBan": "Phòng Kế toán",
+    "nguoiGui": "Nguyễn Văn Thông",
+    "ngayGui": "2026-03-05",
+    "moTa": "Máy tính Gigabyte (Thông) khởi động rất chậm, mất hơn 5 phút mới vào được Windows.",
+    "uuTien": "Trung bình",
+    "trangThai": "Đang xử lý",
+    "ghiChuIT": "Đang kiểm tra ổ cứng, dọn dẹp phần mềm",
+    "ngayXuLy": null
+  },
+  {
+    "id": "SC-003",
+    "tieuDe": "Lưu điện US001 báo lỗi",
+    "thietBiId": 8,
+    "phongBan": "IT",
+    "nguoiGui": "Admin IT",
+    "ngayGui": "2026-03-08",
+    "moTa": "UPS Santak 1250 phát tiếng bíp liên tục, đèn đỏ nhấp nháy.",
+    "uuTien": "Khẩn cấp",
+    "trangThai": "Chờ xử lý",
+    "ghiChuIT": "",
+    "ngayXuLy": null
+  }
+]
