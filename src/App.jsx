@@ -134,21 +134,21 @@ const S = {
   logoText: { color:"#fff", fontWeight:700, fontSize:13, lineHeight:1.3 },
   logoSub: { color:"#64748b", fontSize:10 },
   nav: { flex:1, padding:"10px 8px", overflowY:"auto" },
-  navLabel: { color:"#475569", fontSize:9.5, fontWeight:700, letterSpacing:"0.8px", padding:"10px 8px 4px", textTransform:"uppercase" },
-  navItem: (active) => ({ display:"flex", alignItems:"center", gap:9, padding:"8px 10px", borderRadius:8, color: active?"#a5b4fc":"#94a3b8", background: active?"rgba(99,102,241,0.18)":"transparent", fontWeight: active?600:500, fontSize:13, cursor:"pointer", marginBottom:2, transition:"all .15s" }),
-  sideFooter: { padding:"12px 14px", borderTop:"1px solid rgba(255,255,255,0.07)", display:"flex", alignItems:"center", gap:10 },
-  avatar: { width:32, height:32, borderRadius:"50%", background:"linear-gradient(135deg,#6366f1,#ec4899)", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:700, fontSize:11, flexShrink:0 },
+  navLabel: { color:"#475569", fontSize:10.5, fontWeight:700, letterSpacing:"0.8px", padding:"9px 8px 4px", textTransform:"uppercase" },
+  navItem: (active) => ({ display:"flex", alignItems:"center", gap:9, padding:"7px 10px", borderRadius:8, color: active?"#a5b4fc":"#94a3b8", background: active?"rgba(99,102,241,0.18)":"transparent", fontWeight: active?600:500, fontSize:14, cursor:"pointer", marginBottom:2, transition:"all .15s" }),
+  sideFooter: { padding:"11px 13px", borderTop:"1px solid rgba(255,255,255,0.07)", display:"flex", alignItems:"center", gap:10 },
+  avatar: { width:32, height:32, borderRadius:"50%", background:"linear-gradient(135deg,#6366f1,#ec4899)", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:700, fontSize:12, flexShrink:0 },
   main: { flex:1, display:"flex", flexDirection:"column", overflow:"hidden" },
   topbar: { background:"#fff", borderBottom:"1px solid #e2e8f0", padding:"0 24px", height:58, display:"flex", alignItems:"center", justifyContent:"space-between", flexShrink:0 },
-  content: { flex:1, overflowY:"auto", padding:"22px 24px" },
+  content: { flex:1, overflowY:"auto", padding:"20px 22px" },
   card: { background:"#fff", borderRadius:14, border:"1px solid #e2e8f0" },
-  badge: (type) => ({ display:"inline-flex", alignItems:"center", padding:"2px 8px", borderRadius:99, fontSize:10.5, fontWeight:700, color: typeColor[type]||"#6b7280", background: typeBg[type]||"#f1f5f9" }),
-  statusBadge: (s) => ({ display:"inline-flex", alignItems:"center", padding:"3px 10px", borderRadius:99, fontSize:11, fontWeight:700, color: statusColors[s]||"#6b7280", background: statusBg[s]||"#f1f5f9" }),
-  btn: (variant) => ({ padding: variant==="sm"?"6px 12px":"9px 18px", borderRadius:8, border:"none", cursor:"pointer", fontWeight:600, fontSize: variant==="sm"?11.5:13, fontFamily:"inherit" }),
-  input: { width:"100%", border:"1.5px solid #e2e8f0", borderRadius:8, padding:"9px 12px", fontSize:13, fontFamily:"inherit", outline:"none", color:"#334155", background:"#fff", boxSizing:"border-box" },
-  select: { border:"1.5px solid #e2e8f0", borderRadius:8, padding:"8px 10px", fontSize:12.5, fontFamily:"inherit", outline:"none", color:"#334155", background:"#fff", cursor:"pointer" },
-  th: { padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.4px", background:"#f8fafc", borderBottom:"1px solid #e2e8f0", whiteSpace:"nowrap" },
-  td: { padding:"11px 14px", fontSize:12.5, color:"#334155", borderBottom:"1px solid #f1f5f9", verticalAlign:"middle" },
+  badge: (type) => ({ display:"inline-flex", alignItems:"center", padding:"2px 8px", borderRadius:99, fontSize:11.5, fontWeight:700, color: typeColor[type]||"#6b7280", background: typeBg[type]||"#f1f5f9" }),
+  statusBadge: (s) => ({ display:"inline-flex", alignItems:"center", padding:"3px 10px", borderRadius:99, fontSize:12, fontWeight:700, color: statusColors[s]||"#6b7280", background: statusBg[s]||"#f1f5f9" }),
+  btn: (variant) => ({ padding: variant==="sm"?"5px 11px":"8px 16px", borderRadius:8, border:"none", cursor:"pointer", fontWeight:600, fontSize: variant==="sm"?12.5:14, fontFamily:"inherit" }),
+  input: { width:"100%", border:"1.5px solid #e2e8f0", borderRadius:8, padding:"8px 12px", fontSize:14, fontFamily:"inherit", outline:"none", color:"#334155", background:"#fff", boxSizing:"border-box" },
+  select: { border:"1.5px solid #e2e8f0", borderRadius:8, padding:"7px 10px", fontSize:13.5, fontFamily:"inherit", outline:"none", color:"#334155", background:"#fff", cursor:"pointer" },
+  th: { padding:"9px 13px", textAlign:"left", fontSize:12, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.4px", background:"#f8fafc", borderBottom:"1px solid #e2e8f0", whiteSpace:"nowrap" },
+  td: { padding:"10px 13px", fontSize:13.5, color:"#334155", borderBottom:"1px solid #f1f5f9", verticalAlign:"middle" },
 };
 
 /* ─── MAIN APP ─── */
@@ -171,20 +171,31 @@ export default function App() {
   },[]);
   useEffect(()=>{
     const unsub = onSnapshot(collection(db,'devices'), snap=>{
-      setDevices(snap.docs.map(d=>d.data()));
-    });
+      // Chỉ dùng Firestore nếu có data thật — không ghi đè RAW_DEVICES khi collection rỗng
+      if(snap.docs.length > 0) {
+        setDevices(snap.docs.map(d=>{ const data=d.data(); return {...data, id: data.id ?? Number(d.id) ?? d.id}; }));
+      }
+    }, err=>{ console.warn('Firestore devices error, dùng RAW_DEVICES:', err.message); });
     return unsub;
   },[]);
   useEffect(()=>{
     const unsub = onSnapshot(collection(db,'depts'), snap=>{
-      setDepts(snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id)));
-    });
+      if(snap.docs.length > 0) {
+        setDepts(snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id)));
+      } else {
+        setDepts(INIT_DEPTS);
+      }
+    }, err=>{ console.warn('Firestore depts error, dùng INIT_DEPTS:', err.message); setDepts(INIT_DEPTS); });
     return unsub;
   },[]);
   useEffect(()=>{
     const unsub = onSnapshot(collection(db,'catalog'), snap=>{
-      setCatalog(snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id)));
-    });
+      if(snap.docs.length > 0) {
+        setCatalog(snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id)));
+      } else {
+        setCatalog(INIT_CATALOG);
+      }
+    }, err=>{ console.warn('Firestore catalog error, dùng INIT_CATALOG:', err.message); setCatalog(INIT_CATALOG); });
     return unsub;
   },[]);
   const [repairSubPage, setRepairSubPage] = useState("list");
@@ -251,6 +262,7 @@ export default function App() {
       case "depts": return <DeptsPage depts={depts} setDepts={setDepts} devices={devices} setDevices={setDevices} user={user} catalog={catalog}/>;
       case "repair": return <RepairPage tickets={tickets} setTickets={setTickets} devices={devices} user={user} sub={repairSubPage} setSub={setRepairSubPage} editingTicket={editingTicket} setEditingTicket={setEditingTicket} deptNames={deptNames}/>;
       case "reports": return <ReportsPage devices={devices} tickets={tickets} depts={depts}/>;
+      case "history": return <HistoryPage devices={devices} tickets={tickets} deptNames={deptNames}/>;
       case "settings": return <SettingsPage catalog={catalog} setCatalog={setCatalog} devices={devices} user={user}/>;
       default: return <ComingSoon name={page} />;
     }
@@ -1538,7 +1550,13 @@ function RepairForm({ticket,devices,user,ticketId,onSave,onCancel,deptNames}) {
 
   const handleSubmit=()=>{
     if(!form.tieuDe||!form.moTa) return alert("Vui lòng điền đầy đủ Tiêu đề và Mô tả sự cố.");
-    onSave({...form,id:ticketId});
+    const extra = selDev ? {
+      thietBiId: selDev.id,
+      thietBiMa: selDev.ma||"",
+      thietBi: selDev.ma||"",
+      thietBiTen: selDev.ten||"",
+    } : {};
+    onSave({...form, ...extra, id:ticketId});
   };
 
   return (
@@ -1866,6 +1884,299 @@ function InfoBlock({label,val}) {
 }
 
 /* ─── REPORTS ─── */
+/* ════════════════════════════════════════════════════════
+   LỊCH SỬ SỬA CHỮA
+   ════════════════════════════════════════════════════════ */
+function HistoryPage({devices, tickets, deptNames}) {
+  const [search, setSearch] = useState("");
+  const [filterDept, setFilterDept] = useState("");
+  const [filterLoai, setFilterLoai] = useState("");
+  const [selectedDevice, setSelectedDevice] = useState(null);
+
+  // Tất cả loại thiết bị duy nhất
+  const allLoai = [...new Set(devices.map(d=>d.ten).filter(Boolean))].sort();
+
+  // Lọc thiết bị
+  const filteredDevices = devices.filter(d => {
+    if(filterDept && d.phongBan!==filterDept) return false;
+    if(filterLoai && d.ten!==filterLoai) return false;
+    if(search){
+      const q=search.toLowerCase();
+      return (d.ma||"").toLowerCase().includes(q)||(d.ten||"").toLowerCase().includes(q)||(d.nhanHieu||"").toLowerCase().includes(q)||(d.nguoiDung||"").toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  // Với mỗi thiết bị, tính số phiếu sửa chữa
+  const getTickets = (dev) => tickets.filter(t => {
+    // Match by thietBiId (number or string)
+    if(t.thietBiId!==undefined && t.thietBiId!==null && t.thietBiId!=="") {
+      if(String(t.thietBiId)===String(dev.id)) return true;
+      if(Number(t.thietBiId)===Number(dev.id)) return true;
+    }
+    // Match by phongBan + device ma/ten in tieuDe (fallback)
+    if(t.phongBan===dev.phongBan && dev.ma && t.tieuDe && t.tieuDe.includes(dev.ma)) return true;
+    // Match by thietBi field
+    if(t.thietBi && (t.thietBi===dev.ma || t.thietBi===dev.ten)) return true;
+    return false;
+  }).sort((a,b)=>new Date(b.ngayGui)-new Date(a.ngayGui));
+
+  const devTickets = selectedDevice ? getTickets(selectedDevice) : [];
+
+  const statusMeta = {
+    "Chờ xử lý":  {color:"#f59e0b",bg:"#fffbeb",icon:"⏳"},
+    "Đang xử lý": {color:"#3b82f6",bg:"#eff6ff",icon:"⚙️"},
+    "Hoàn thành": {color:"#10b981",bg:"#f0fdf4",icon:"✅"},
+    "Từ chối":    {color:"#ef4444",bg:"#fef2f2",icon:"❌"},
+  };
+
+  // ── LIST VIEW ──
+  if(!selectedDevice) return (
+    <div>
+      {/* HEADER */}
+      <div style={{...S.card,padding:"20px 24px",marginBottom:16,background:"linear-gradient(135deg,#0f172a,#1e293b)",border:"none"}}>
+        <div style={{color:"rgba(255,255,255,0.5)",fontSize:11,fontWeight:700,letterSpacing:"1.2px",textTransform:"uppercase"}}>LỊCH SỬ SỬA CHỮA</div>
+        <div style={{color:"#fff",fontSize:20,fontWeight:800,marginTop:4}}>Hồ sơ sửa chữa theo thiết bị</div>
+        <div style={{color:"rgba(255,255,255,0.45)",fontSize:12.5,marginTop:4}}>
+          Tra cứu toàn bộ lịch sử phiếu yêu cầu · {devices.length} thiết bị · {tickets.length} phiếu đã ghi nhận
+        </div>
+      </div>
+
+      {/* FILTER BAR */}
+      <div style={{...S.card,padding:"14px 18px",marginBottom:14}}>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
+          <div style={{flex:1,minWidth:200}}>
+            <div style={{fontSize:10.5,fontWeight:700,color:"#94a3b8",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.5px"}}>🔍 Tìm kiếm</div>
+            <input style={{...S.input}} placeholder="Mã thiết bị, tên, nhãn hiệu, người dùng..."
+              value={search} onChange={e=>setSearch(e.target.value)}/>
+          </div>
+          <div style={{minWidth:180}}>
+            <div style={{fontSize:10.5,fontWeight:700,color:"#94a3b8",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.5px"}}>Phòng ban</div>
+            <select style={{...S.select,width:"100%"}} value={filterDept} onChange={e=>setFilterDept(e.target.value)}>
+              <option value="">Tất cả phòng ban</option>
+              {(deptNames||[]).map(d=><option key={d}>{d}</option>)}
+            </select>
+          </div>
+          <div style={{minWidth:180}}>
+            <div style={{fontSize:10.5,fontWeight:700,color:"#94a3b8",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.5px"}}>Loại thiết bị</div>
+            <select style={{...S.select,width:"100%"}} value={filterLoai} onChange={e=>setFilterLoai(e.target.value)}>
+              <option value="">Tất cả loại</option>
+              {allLoai.map(l=><option key={l}>{l}</option>)}
+            </select>
+          </div>
+          {(search||filterDept||filterLoai) && (
+            <button onClick={()=>{setSearch("");setFilterDept("");setFilterLoai("");}}
+              style={{...S.btn("sm"),background:"#fef2f2",color:"#ef4444",border:"none"}}>✕ Xóa lọc</button>
+          )}
+        </div>
+        <div style={{marginTop:10,fontSize:12,color:"#94a3b8"}}>
+          Hiển thị <strong style={{color:"#334155"}}>{filteredDevices.length}</strong> / {devices.length} thiết bị
+        </div>
+      </div>
+
+      {/* DEVICE GRID */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:12}}>
+        {filteredDevices.map(dev=>{
+          const devT = getTickets(dev);
+          const lastT = devT[0];
+          const doneCount = devT.filter(t=>t.trangThai==="Hoàn thành").length;
+          const pendingCount = devT.filter(t=>["Chờ xử lý","Đang xử lý"].includes(t.trangThai)).length;
+          const riskLevel = devT.length>=4?"high":devT.length>=2?"medium":"low";
+          const riskColor = {high:"#ef4444",medium:"#f59e0b",low:"#10b981"};
+          const riskBg    = {high:"#fef2f2",medium:"#fffbeb",low:"#f0fdf4"};
+          const riskLabel = {high:"Hay hỏng",medium:"Cần theo dõi",low:"Ổn định"};
+          return (
+            <div key={dev.id}
+              onClick={()=>setSelectedDevice(dev)}
+              style={{
+                ...S.card, padding:"16px 18px", cursor:"pointer",
+                transition:"all .18s", borderColor: pendingCount>0?"#fca5a5":"#e2e8f0",
+              }}
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 10px 28px rgba(0,0,0,0.1)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="";e.currentTarget.style.boxShadow="";}}
+            >
+              {/* CARD HEADER */}
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10}}>
+                <div>
+                  <div style={{fontSize:13.5,fontWeight:800,color:"#0f172a",lineHeight:1.3}}>{dev.ten}</div>
+                  <div style={{fontSize:11.5,color:"#94a3b8",marginTop:2}}>
+                    <code style={{background:"#f1f5f9",padding:"1px 5px",borderRadius:4,fontWeight:700,color:"#4f46e5",fontSize:11}}>{dev.ma}</code>
+                    {dev.nhanHieu&&<span style={{marginLeft:6}}>{dev.nhanHieu}</span>}
+                  </div>
+                </div>
+                <div style={{
+                  fontSize:10.5,fontWeight:700,padding:"3px 9px",borderRadius:99,
+                  color:riskColor[riskLevel],background:riskBg[riskLevel],
+                  border:`1px solid ${riskColor[riskLevel]}33`, flexShrink:0
+                }}>{riskLabel[riskLevel]}</div>
+              </div>
+
+              {/* INFO ROW */}
+              <div style={{fontSize:11.5,color:"#64748b",display:"flex",gap:12,marginBottom:10,flexWrap:"wrap"}}>
+                <span>🏥 {dev.phongBan||"—"}</span>
+                {dev.nguoiDung&&<span>👤 {dev.nguoiDung}</span>}
+                {dev.nam&&<span>📅 {dev.nam}</span>}
+              </div>
+
+              {/* TICKET STATS */}
+              <div style={{display:"flex",gap:8,marginBottom:devT.length>0?10:0}}>
+                <div style={{flex:1,background:"#f8fafc",borderRadius:9,padding:"8px 10px",textAlign:"center"}}>
+                  <div style={{fontSize:18,fontWeight:800,color:"#6366f1"}}>{devT.length}</div>
+                  <div style={{fontSize:10,color:"#94a3b8",fontWeight:600}}>Tổng phiếu</div>
+                </div>
+                <div style={{flex:1,background:"#f0fdf4",borderRadius:9,padding:"8px 10px",textAlign:"center"}}>
+                  <div style={{fontSize:18,fontWeight:800,color:"#10b981"}}>{doneCount}</div>
+                  <div style={{fontSize:10,color:"#94a3b8",fontWeight:600}}>Hoàn thành</div>
+                </div>
+                <div style={{flex:1,background:pendingCount>0?"#fff7ed":"#f8fafc",borderRadius:9,padding:"8px 10px",textAlign:"center"}}>
+                  <div style={{fontSize:18,fontWeight:800,color:pendingCount>0?"#f59e0b":"#94a3b8"}}>{pendingCount}</div>
+                  <div style={{fontSize:10,color:"#94a3b8",fontWeight:600}}>Đang mở</div>
+                </div>
+              </div>
+
+              {/* LAST TICKET */}
+              {lastT && (
+                <div style={{background:"#f8fafc",borderRadius:8,padding:"8px 10px",borderLeft:`3px solid ${statusMeta[lastT.trangThai]?.color||"#e2e8f0"}`}}>
+                  <div style={{fontSize:10,color:"#94a3b8",fontWeight:700,textTransform:"uppercase",marginBottom:2}}>Gần nhất</div>
+                  <div style={{fontSize:12,fontWeight:600,color:"#334155",lineHeight:1.4}}>{lastT.tieuDe||"—"}</div>
+                  <div style={{fontSize:11,color:"#94a3b8",marginTop:2,display:"flex",justifyContent:"space-between"}}>
+                    <span>{lastT.ngayGui||"—"}</span>
+                    <span style={{color:statusMeta[lastT.trangThai]?.color||"#64748b",background:statusMeta[lastT.trangThai]?.bg||"#f1f5f9",padding:"1px 7px",borderRadius:99,fontSize:10.5,fontWeight:700}}>{lastT.trangThai}</span>
+                  </div>
+                </div>
+              )}
+              {devT.length===0 && (
+                <div style={{fontSize:11.5,color:"#cbd5e1",textAlign:"center",padding:"6px 0"}}>Chưa có phiếu sửa chữa</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {filteredDevices.length===0 && (
+        <div style={{textAlign:"center",padding:"60px 0",color:"#94a3b8"}}>
+          <div style={{fontSize:40,marginBottom:10}}>🔍</div>
+          <div style={{fontSize:15,fontWeight:700}}>Không tìm thấy thiết bị nào</div>
+          <div style={{fontSize:13,marginTop:4}}>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</div>
+        </div>
+      )}
+    </div>
+  );
+
+  // ── DETAIL VIEW: timeline of a device ──
+  return (
+    <div>
+      {/* BACK + HEADER */}
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
+        <button onClick={()=>setSelectedDevice(null)}
+          style={{...S.btn("sm"),background:"#f1f5f9",color:"#334155",display:"flex",alignItems:"center",gap:6}}>
+          ← Quay lại
+        </button>
+        <div>
+          <div style={{fontSize:16,fontWeight:800,color:"#0f172a"}}>{selectedDevice.ten}
+            <code style={{marginLeft:8,fontSize:12,background:"#eef2ff",padding:"2px 8px",borderRadius:6,color:"#4f46e5",fontWeight:700}}>{selectedDevice.ma}</code>
+          </div>
+          <div style={{fontSize:12,color:"#94a3b8",marginTop:2}}>
+            {selectedDevice.phongBan} {selectedDevice.nguoiDung&&`· ${selectedDevice.nguoiDung}`}
+            {selectedDevice.nhanHieu&&` · ${selectedDevice.nhanHieu}`}
+          </div>
+        </div>
+      </div>
+
+      {/* DEVICE STATS ROW */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:16}}>
+        {[
+          {label:"Tổng phiếu",    val:devTickets.length,         color:"#6366f1",bg:"#eef2ff",icon:"📋"},
+          {label:"Hoàn thành",    val:devTickets.filter(t=>t.trangThai==="Hoàn thành").length, color:"#10b981",bg:"#f0fdf4",icon:"✅"},
+          {label:"Đang mở",       val:devTickets.filter(t=>["Chờ xử lý","Đang xử lý"].includes(t.trangThai)).length, color:"#f59e0b",bg:"#fffbeb",icon:"⏳"},
+          {label:"Năm sử dụng",   val:selectedDevice.nam||"—",   color:"#8b5cf6",bg:"#f5f3ff",icon:"📅"},
+        ].map((s,i)=>(
+          <div key={i} style={{...S.card,padding:"14px 16px",display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:40,height:40,borderRadius:10,background:s.bg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>{s.icon}</div>
+            <div>
+              <div style={{fontSize:10.5,color:"#94a3b8",fontWeight:700,textTransform:"uppercase",letterSpacing:"0.4px"}}>{s.label}</div>
+              <div style={{fontSize:22,fontWeight:800,color:s.color}}>{s.val}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* TIMELINE */}
+      <div style={{...S.card,padding:"20px 24px"}}>
+        <div style={{fontSize:14,fontWeight:800,color:"#0f172a",marginBottom:16}}>📜 Lịch sử sửa chữa</div>
+
+        {devTickets.length===0 ? (
+          <div style={{textAlign:"center",padding:"40px 0",color:"#94a3b8"}}>
+            <div style={{fontSize:36}}>🎉</div>
+            <div style={{fontSize:14,fontWeight:700,marginTop:8}}>Chưa có phiếu sửa chữa nào</div>
+            <div style={{fontSize:12.5,marginTop:4}}>Thiết bị này chưa từng gửi yêu cầu sửa chữa</div>
+          </div>
+        ) : (
+          <div style={{position:"relative"}}>
+            {/* VERTICAL LINE */}
+            <div style={{position:"absolute",left:19,top:0,bottom:0,width:2,background:"linear-gradient(180deg,#c7d2fe,#e2e8f0)",borderRadius:99}}/>
+
+            {devTickets.map((t,i)=>{
+              const meta = statusMeta[t.trangThai]||{color:"#94a3b8",bg:"#f1f5f9",icon:"📋"};
+              return (
+                <div key={t.id} style={{display:"flex",gap:16,marginBottom:i<devTickets.length-1?20:0}}>
+                  {/* CIRCLE */}
+                  <div style={{
+                    width:38,height:38,borderRadius:"50%",
+                    background:meta.bg,border:`2px solid ${meta.color}`,
+                    display:"flex",alignItems:"center",justifyContent:"center",
+                    fontSize:16,flexShrink:0,zIndex:1,
+                    boxShadow:`0 0 0 4px #fff`,
+                  }}>{meta.icon}</div>
+
+                  {/* CONTENT */}
+                  <div style={{flex:1,background:"#f8fafc",borderRadius:12,padding:"14px 16px",border:"1px solid #e2e8f0",marginTop:4}}>
+                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:6}}>
+                      <div>
+                        <code style={{fontSize:11,background:"#eef2ff",padding:"2px 7px",borderRadius:5,color:"#4f46e5",fontWeight:700}}>{t.id}</code>
+                        <span style={{marginLeft:8,fontSize:13.5,fontWeight:700,color:"#0f172a"}}>{t.tieuDe||"—"}</span>
+                      </div>
+                      <span style={{
+                        fontSize:11.5,fontWeight:700,padding:"3px 10px",borderRadius:99,
+                        color:meta.color,background:meta.bg,border:`1px solid ${meta.color}33`,flexShrink:0,marginLeft:8
+                      }}>{t.trangThai}</span>
+                    </div>
+
+                    <div style={{display:"flex",gap:16,fontSize:12,color:"#64748b",flexWrap:"wrap",marginBottom:t.moTa||t.trieuChung?.length||t.ghiChuIT?8:0}}>
+                      {t.ngayGui&&<span>📅 Gửi: <strong style={{color:"#334155"}}>{t.ngayGui}</strong></span>}
+                      {t.ngayXuLy&&<span>✅ Xử lý: <strong style={{color:"#10b981"}}>{t.ngayXuLy}</strong></span>}
+                      {t.nguoiGui&&<span>👤 {t.nguoiGui}</span>}
+                      {t.thoiGianHuHong&&<span>⏱️ {t.thoiGianHuHong}</span>}
+                    </div>
+
+                    {t.trieuChung?.length>0 && (
+                      <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:6}}>
+                        {t.trieuChung.map(tc=>(
+                          <span key={tc} style={{fontSize:11,padding:"2px 8px",background:"#eef2ff",color:"#4f46e5",borderRadius:99,fontWeight:600}}>{tc}</span>
+                        ))}
+                      </div>
+                    )}
+                    {t.moTa&&(
+                      <div style={{fontSize:12.5,color:"#475569",background:"#fff",borderRadius:8,padding:"8px 10px",border:"1px solid #e2e8f0",lineHeight:1.6}}>
+                        {t.moTa}
+                      </div>
+                    )}
+                    {t.ghiChuIT&&(
+                      <div style={{marginTop:8,fontSize:12,color:"#0369a1",background:"#f0f9ff",borderRadius:8,padding:"8px 10px",border:"1px solid #bae6fd"}}>
+                        🔧 <strong>IT ghi chú:</strong> {t.ghiChuIT}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function ReportsPage() {
   return (
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",height:"60vh",gap:16}}>
